@@ -224,6 +224,11 @@ does not provision the Streamlit or Grafana stack in Google Cloud. Choose a
 lookback window containing prediction traffic; an empty short window does not
 establish an outage.
 
+See [Business Decision Policy](decision-policy.md) for expected-value
+decisioning, campaign constraints, policy analysis, and business
+outcome interpretation.
+
+
 ## Verification Commands
 
 ```bash
@@ -255,4 +260,4 @@ release ID with the previous release and use the tested rollback procedure.
 - [Architecture](architecture.md)
 - [Serving releases](serving-releases.md)
 - [Retraining policy](retraining-policy.md)
-- [Operations runbook](operations-runbook.md)
+- [Operational Reliability](operational-reliability.md)
