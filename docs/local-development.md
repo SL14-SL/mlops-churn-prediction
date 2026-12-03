@@ -142,64 +142,25 @@ updates and retraining decisions.
 
 ## Controlled Retraining Experiments
 
-The controlled experiments compare a static branch with a retraining-enabled
-branch using identical ordered customer observations.
+The controlled experiments compare static and adaptive model
+lifecycles using identical ordered customer observations.
 
-Run the real-label customer-cohort shift:
+See [Evaluation](evaluation.md) for experiment commands,
+methodology, comparison figures, and generated artifacts.
 
-```bash
-make churn-retraining-comparison
-make churn-cohort-shift-comparison-plot
-```
-Run the audited synthetic concept-drift experiment:
-
-```bash
-make churn-concept-drift-comparison
-make churn-concept-drift-comparison-plot
-```
-Generated manifests, archived monitoring tables, label-audit artifacts,
-comparison summaries and figures are stored under:
-`results/churn_retraining_comparison/`
-
-These experiments run against the local Docker Compose stack. They are
-portfolio demonstrations and do not modify the Google Cloud deployment.
+The experiments run locally and do not modify Google Cloud
+infrastructure.
 
 ## Serving Release Operations
 
-Inspect the active release through readiness:
+The local API supports controlled serving-release inspection,
+reload, and rollback.
 
-```bash
-curl -fsS http://localhost:8000/readyz | jq .
-```
+See [Serving Releases](serving-releases.md) for operational
+commands and validation requirements.
 
-Inspect local release files:
-
-```bash
-find models/serving_releases -maxdepth 2 -type f | sort
-jq . models/active_serving_release.json
-```
-
-Reload the active release:
-
-```bash
-curl -fsS -X POST \
-  -H "X-API-KEY: ${API_KEY}" \
-  http://localhost:8000/admin/reload-model \
-  | jq .
-```
-
-Activate a known previous release:
-
-```bash
-curl -fsS -X POST \
-  -H "Content-Type: application/json" \
-  -H "X-API-KEY: ${API_KEY}" \
-  -d '{"release_id":"<previous-release-id>"}' \
-  http://localhost:8000/admin/rollback-serving-release \
-  | jq .
-```
-
-Always verify `/readyz` and `make predict-test` after a manual rollback.
+Always verify serving readiness and a representative prediction
+after activating or restoring a release.
 
 ## Monitoring Checks
 
@@ -329,4 +290,4 @@ make train-bootstrap
 - [Serving releases](serving-releases.md)
 - [Retraining policy](retraining-policy.md)
 - [Monitoring and SLOs](monitoring-and-slos.md)
-- [Operations runbook](operations-runbook.md)
+- [Operational Reliability](operational-reliability.md)
