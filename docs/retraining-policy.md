@@ -179,37 +179,27 @@ or the previous serving release is restored.
 The decision threshold stored in the accepted release belongs to that exact
 model version. It must not be independently replaced during deployment.
 
+### Training Workflow Evidence
+
+The Prefect workflow demonstrates the orchestrated training,
+candidate evaluation, and controlled promotion lifecycle.
+
+![Prefect training and promotion workflow](images/classification-prefect-training-and-promotion.png)
+
 ## Controlled Policy Experiments
 
-Two local controlled experiments demonstrate the distinction between
-retraining and promotion:
+Two reproducible local experiments evaluate the distinction
+between retraining and Champion promotion.
 
-- the customer-cohort shift uses unchanged real features and labels while
-  changing the customer composition; training can occur without promotion;
-- the controlled concept-drift experiment applies an explicitly documented and
-  audited target-label shift to a defined cohort and demonstrates successful
-  adaptive promotion.
+The controlled concept-drift experiment demonstrates successful
+adaptive model promotion.
 
-Both branches of an experiment use the same ordered customer sequence and
-effective labels. Stored hashes and audit artifacts verify that differences
-between branches come from the retraining policy rather than different input
-data.
+The customer-cohort shift experiment demonstrates candidate
+training without replacing the existing Champion.
 
-```bash
-make churn-retraining-comparison
-make churn-cohort-shift-comparison-plot
-
-make churn-concept-drift-comparison
-make churn-concept-drift-comparison-plot
-```
-Artifacts are written below:
-`results/churn_retraining_comparison/`
-
-
-Business-value metrics in these experiments use configured costs and assumed
-intervention uplift. They are simulated policy outcomes rather than measured
-causal retention effects. Use the archived summary for the exact run shown in
-the comparison figure.
+See [Evaluation](evaluation.md) for experimental methodology,
+comparison figures, audit artifacts, reproducibility instructions,
+and interpretation boundaries.
 
 ## Running the Policy
 

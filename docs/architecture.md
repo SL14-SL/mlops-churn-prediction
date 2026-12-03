@@ -9,21 +9,35 @@ independently.
 
 ## High-Level Architecture
 
+
 ```mermaid
 flowchart TD
-    A["Raw customer data"] --> B["Validation and features"]
-    B --> C["Versioned dataset snapshot"]
-    C --> D["Prefect training flow"]
-    D --> E["Candidate evaluation"]
-    E --> F["MLflow registry"]
-    F --> G["Immutable serving release"]
-    G --> H["Active release pointer"]
-    H --> I["FastAPI decision service"]
-    I --> J["Predictions and delayed labels"]
-    J --> K["Monitoring and retraining policy"]
+    A["Raw Customer Data"] --> B["Validation and Features"]
+    B --> C[("Versioned Dataset Snapshot")]
+    C --> D["Prefect Training Flow"]
+    D --> E["Candidate Evaluation"]
+    E --> F["MLflow Registry"]
+    F --> G["Immutable Serving Release"]
+    G --> H["Active Release Pointer"]
+    H --> I["FastAPI Decision Service"]
+    I --> J["Predictions and Delayed Labels"]
+    J --> K["Monitoring and Retraining Policy"]
     K -->|Signals| D
-    I -->|Verification failure| L["Rollback"]
+    I -->|Verification Failure| L["Rollback"]
+
+    classDef infrastructure fill:#E8F0ED,stroke:#8BA99E,color:#123B35
+    classDef automation fill:#D8F3E8,stroke:#00866E,color:#123B35
+    classDef success fill:#00866E,stroke:#006B58,color:#FFFFFF
+    classDef terracotta fill:#F3E2DC,stroke:#BF735F,color:#633C32
+
+    class A,C,F,H infrastructure
+    class B,D,E,G,J,K automation
+    class I success
+    class L terracotta
+
+    linkStyle default stroke:#8BA99E,stroke-width:1.5px
 ```
+
 
 ## Component Responsibilities
 
@@ -64,19 +78,35 @@ flowchart TD
 
 ## Training and Promotion Flow
 
+
 ```mermaid
 flowchart TD
-    A["Prepare and snapshot data"] --> B["Train candidate"]
-    B --> C["Recent-production evaluation"]
-    C --> D{"Recent gates pass?"}
-    D -->|No| E["Keep current Champion"]
-    D -->|Yes| F["Reference safety evaluation"]
-    F --> G{"Safety gates pass?"}
+    A["Prepare and Snapshot Data"] --> B["Train Candidate"]
+    B --> C["Recent-production Evaluation"]
+    C --> D{"Recent Gates Pass?"}
+    D -->|No| E["Keep Current Champion"]
+    D -->|Yes| F["Reference Safety Evaluation"]
+    F --> G{"Safety Gates Pass?"}
     G -->|No| E
-    G -->|Yes| H["Register and assign Champion"]
-    H --> I["Publish immutable release"]
-    I --> J["Reload and verify API"]
+    G -->|Yes| H["Register and Assign Champion"]
+    H --> I["Publish Immutable Release"]
+    I --> J["Reload and Verify API"]
+
+    classDef infrastructure fill:#E8F0ED,stroke:#8BA99E,color:#123B35
+    classDef automation fill:#D8F3E8,stroke:#00866E,color:#123B35
+    classDef success fill:#00866E,stroke:#006B58,color:#FFFFFF
+    classDef terracotta fill:#F3E2DC,stroke:#BF735F,color:#633C32
+    classDef pending fill:#FFF2D6,stroke:#C9A04A,color:#70591E
+
+    class A infrastructure
+    class B,C,F,H,I automation
+    class D,G pending
+    class E terracotta
+    class J success
+
+    linkStyle default stroke:#8BA99E,stroke-width:1.5px
 ```
+
 Recent labeled production data is the primary promotion dataset when available.
 The policy optimizes recent business value while enforcing configurable
 non-regression tolerances for classification quality. Reference validation is a
@@ -108,15 +138,26 @@ active bundle. A failed reload leaves the previous bundle available.
 
 ## Prediction and Decision Flow
 
+
 ```mermaid
 flowchart TD
-    A["Authenticated request"] --> B["Schema and data-quality validation"]
-    B --> C["Feature engineering"]
-    C --> D["Feature-schema alignment"]
-    D --> E["Churn probability"]
-    E --> F["Customer-value estimate"]
-    F --> G["Retention decision"]
-    G --> H["Response and prediction log"]
+    A["Authenticated Request"] --> B["Schema and Data-quality Validation"]
+    B --> C["Feature Engineering"]
+    C --> D["Feature-schema Alignment"]
+    D --> E["Churn Probability"]
+    E --> F["Customer-value Estimate"]
+    F --> G["Retention Decision"]
+    G --> H["Response and Prediction Log"]
+
+    classDef infrastructure fill:#E8F0ED,stroke:#8BA99E,color:#123B35
+    classDef automation fill:#D8F3E8,stroke:#00866E,color:#123B35
+    classDef success fill:#00866E,stroke:#006B58,color:#FFFFFF
+
+    class A infrastructure
+    class B,C,D,E,F,G automation
+    class H success
+
+    linkStyle default stroke:#8BA99E,stroke-width:1.5px
 ```
 
 Customer identifiers are retained for response and monitoring lineage but are
@@ -188,11 +229,23 @@ decision threshold, customer-value estimation, retention actions, delayed-label
 evaluation and promotion thresholds. These layers are deliberately isolated
 from the reusable operational architecture.
 
+The project is derived from the versioned
+[MLOps Project Template](https://github.com/SL14-SL/mlops-project-template).
+
+Template updates can be integrated through controlled, reviewable
+repository changes while preserving project-specific model,
+data, and business logic.
+
+Template updates do not directly modify running deployments.
+
 ## Related Documentation
 
-- [Local development](local-development.md)
-- [Google Cloud deployment](cloud-deployment.md)
-- [Serving releases](serving-releases.md)
-- [Retraining policy](retraining-policy.md)
-- [Monitoring and SLOs](monitoring-and-slos.md)
-- [Operations runbook](operations-runbook.md)
+- [Local Development](local-development.md)
+- [Prediction and Decision API](api.md)
+- [Business Decision Policy](decision-policy.md)
+- [Serving Releases](serving-releases.md)
+- [Retraining Policy](retraining-policy.md)
+- [Monitoring, SLOs and Alerting](monitoring-and-slos.md)
+- [Evaluation](evaluation.md)
+- [Google Cloud Architecture and Deployment](cloud-architecture.md)
+- [Operational Reliability](operational-reliability.md)
