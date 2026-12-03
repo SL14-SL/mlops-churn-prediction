@@ -79,17 +79,29 @@ serving manifest.
 
 ## Publication Flow
 
+
 ```mermaid
 flowchart TD
-    A["Candidate accepted"] --> B["Register numeric model version"]
-    B --> C["Write release artifacts"]
-    C --> D["Calculate checksums"]
-    D --> E["Write manifest"]
-    E --> F["Validate complete release"]
-    F --> G["Activate pointer"]
+    A["Candidate Accepted"] --> B["Register Numeric Model Version"]
+    B --> C["Write Release Artifacts"]
+    C --> D["Calculate Checksums"]
+    D --> E["Write Manifest"]
+    E --> F["Validate Complete Release"]
+    F --> G["Activate Pointer"]
     G --> H["Reload API"]
-    H --> I["Verify readiness and prediction"]
+    H --> I["Verify Readiness and Prediction"]
+
+    classDef infrastructure fill:#E8F0ED,stroke:#8BA99E,color:#123B35
+    classDef automation fill:#D8F3E8,stroke:#00866E,color:#123B35
+    classDef success fill:#00866E,stroke:#006B58,color:#FFFFFF
+
+    class A,B infrastructure
+    class C,D,E,F,G,H automation
+    class I success
+
+    linkStyle default stroke:#8BA99E,stroke-width:1.5px
 ```
+
 
 Publication validates the full release before updating the active pointer. A
 failed publication leaves the previous pointer unchanged.
@@ -188,8 +200,11 @@ curl -fsS -X POST \
   | jq .
 ```
 
-For production, replace the base URL and use the production API key. Verify
-`/readyz`, `/health` and a prediction after activation.
+After activation or rollback, verify `/readyz`, `/health`,
+and a representative prediction.
+
+Production serving operations additionally require
+environment-specific authentication and verification.
 
 ## Cloud Run Revision Rollback
 
@@ -235,6 +250,6 @@ Tests cover:
 ## Related Documentation
 
 - [Architecture](architecture.md)
-- [Google Cloud deployment](cloud-deployment.md)
+- [Google Cloud Architecture and Deployment](cloud-architecture.md)
 - [Monitoring and SLOs](monitoring-and-slos.md)
-- [Operations runbook](operations-runbook.md)
+- [Operational Reliability](operational-reliability.md)
