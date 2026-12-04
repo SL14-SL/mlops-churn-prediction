@@ -440,3 +440,15 @@ scaling, and recovery objectives.
 - [Customer Retention Automation](https://github.com/SL14-SL/customer-retention-automation) —
   Retention workflow orchestration, human approval, and
   controlled action processing.
+
+## Usage
+
+This repository is provided for portfolio, demonstration
+and evaluation purposes.
+
+Local execution for technical evaluation is permitted.
+
+Commercial use, redistribution and incorporation into
+third-party products require prior written permission,
+except where otherwise permitted by applicable law
+or existing license rights.
