@@ -275,7 +275,7 @@ artifact storage.
 The demonstration was verified on 6 October 2026 and subsequently
 torn down. The screenshots are recorded evidence, not live endpoints.
 
-See [Google Cloud Architecture and Deployment](docs/cloud-architecture.md)
+See [Google Cloud Architecture and Deployment](docs/gcp-architecture.md)
 for infrastructure details and verification evidence.
 
 ### Automated Verification
@@ -404,7 +404,7 @@ in [Evaluation](docs/evaluation.md).
 | [Retraining Policy](docs/retraining-policy.md) | Evidence-based training and promotion gates |
 | [Monitoring, SLOs and Alerting](docs/monitoring-and-slos.md) | Operational, model and business monitoring |
 | [Evaluation](docs/evaluation.md) | Controlled experiments, reproducibility and verification |
-| [Google Cloud Architecture and Deployment](docs/cloud-architecture.md) | Managed infrastructure and deployment evidence |
+| [Google Cloud Architecture and Deployment](docs/gcp-architecture.md) | Managed infrastructure and deployment evidence |
 | [Operational Reliability](docs/operational-reliability.md) | Incident assessment and recovery mechanisms |
 
 ## Demo Scope

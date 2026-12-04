@@ -48,7 +48,7 @@ not be committed to version control.
 Google Cloud deployments can additionally enforce Cloud Run IAM
 authentication.
 
-See [Google Cloud Architecture and Deployment](cloud-architecture.md)
+See [Google Cloud Architecture and Deployment](gcp-architecture.md)
 for cloud-specific access boundaries.
 
 ## Prediction Processing

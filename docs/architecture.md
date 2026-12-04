@@ -247,5 +247,5 @@ Template updates do not directly modify running deployments.
 - [Retraining Policy](retraining-policy.md)
 - [Monitoring, SLOs and Alerting](monitoring-and-slos.md)
 - [Evaluation](evaluation.md)
-- [Google Cloud Architecture and Deployment](cloud-architecture.md)
+- [Google Cloud Architecture and Deployment](gcp-architecture.md)
 - [Operational Reliability](operational-reliability.md)
