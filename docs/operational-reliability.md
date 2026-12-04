@@ -284,7 +284,7 @@ and operational responsibilities.
 
 - [System Architecture](architecture.md)
 - [Local Development](local-development.md)
-- [Google Cloud Deployment](cloud-architecture.md)
+- [Google Cloud Deployment](gcp-architecture.md)
 - [Serving Releases](serving-releases.md)
 - [Retraining Policy](retraining-policy.md)
 - [Monitoring, SLOs and Alerting](monitoring-and-slos.md)

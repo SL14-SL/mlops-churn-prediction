@@ -293,7 +293,7 @@ on 6 October 2026.
 
 The cloud resources were subsequently destroyed.
 
-See [Google Cloud Architecture and Deployment](cloud-architecture.md)
+See [Google Cloud Architecture and Deployment](gcp-architecture.md)
 for managed infrastructure, verification, rollback, and
 teardown evidence.
 
@@ -332,4 +332,4 @@ during a subsequent cloud deployment.
 - [Retraining Policy](retraining-policy.md)
 - [Serving Releases](serving-releases.md)
 - [Monitoring, SLOs and Alerting](monitoring-and-slos.md)
-- [Google Cloud Architecture and Deployment](cloud-architecture.md)
+- [Google Cloud Architecture and Deployment](gcp-architecture.md)

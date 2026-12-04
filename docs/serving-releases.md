@@ -250,6 +250,6 @@ Tests cover:
 ## Related Documentation
 
 - [Architecture](architecture.md)
-- [Google Cloud Architecture and Deployment](cloud-architecture.md)
+- [Google Cloud Architecture and Deployment](gcp-architecture.md)
 - [Monitoring and SLOs](monitoring-and-slos.md)
 - [Operational Reliability](operational-reliability.md)
