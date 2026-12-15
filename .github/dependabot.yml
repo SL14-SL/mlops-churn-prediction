@@ -88,6 +88,12 @@ updates:
       time: "06:30"
       timezone: Europe/Berlin
     open-pull-requests-limit: 5
+    ignore:
+      # Python runtime upgrades require coordinated compatibility validation.
+      - dependency-name: python
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
 
   - package-ecosystem: terraform
     directory: /infrastructure/terraform
