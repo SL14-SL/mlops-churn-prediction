@@ -9,15 +9,15 @@ description = "Production-oriented customer churn prediction system"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "fastapi==0.154.0",
-    "uvicorn==0.56.0",
-    "mlflow==3.18.1",
+    "uvicorn==0.58.0",
+    "mlflow==3.19.0",
     "pandas==2.3.3",
     "pyarrow==25.0.1",
     "python-dotenv>=1.2.1",
-    "pandera==0.36.0",
+    "pandera==0.37.1",
     "scikit-learn==1.8.0",
     "scipy==1.17.0",
-    "xgboost==3.4.1",
+    "xgboost==3.5.0",
     "prefect==3.8.8",
     "prometheus-fastapi-instrumentator>=7.1.0",
     # GCP-first blueprint dependencies
@@ -28,7 +28,7 @@ dependencies = [
     "google-cloud-storage>=3,<4",
     "db-dtypes>=1.5.0",
     "pyasn1>=0.6.4",
-    "prometheus-client==0.26.0",
+    "prometheus-client==0.27.0",
     "pillow>=13,<14",
     "seaborn>=0.13.2",
     "shap>=0.51.0",
@@ -42,7 +42,7 @@ dependencies = [
     "setuptools>=78.1.1",
     "aiohttp>=3.14.4",
     "python-multipart>=0.0.30",
-    "starlette==1.10.0",
+    "starlette==1.11.2",
     "sqlparse>=0.6.0",
     "oauthlib>=4.0.0,<5",
     "urllib3>=2.8.0,<3",
@@ -59,7 +59,7 @@ dev = [
     "httpx2>=2.12.0",
     "pip-audit==2.10.1",
     "pytest==9.2.0",
-    "ruff==0.17.7",
+    "ruff==0.17.8",
 ]
 
 [tool.ruff]
